@@ -148,6 +148,10 @@ describe('validateProfile', () => {
     expect(messages({ meta, cities: { urbanisation: 140 } })).toEqual([
       'cities.urbanisation should be a number between 0 and 100.'
     ]);
+    expect(messages({ meta, rank: { ranks: [{ name: 'Colonel', code: 5 }, { name: 'Major', abbr: 'Major of the Line' }] } })).toEqual([
+      'rank.ranks[0].code should be text of at most 8 characters.',
+      'rank.ranks[1].abbr should be text of at most 12 characters.'
+    ]);
     expect(messages({ meta, cities: { list: [{ name: 'Wynmere' }, { name: 'Tarrowby', capital: 'no' }] } })).toEqual([
       'cities.list[1].capital should be true or false.'
     ]);

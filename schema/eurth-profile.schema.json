@@ -540,6 +540,21 @@
                 "description": "The branch the rank belongs to, as named in \"branches\".",
                 "type": "string",
                 "maxLength": 80
+              },
+              "code": {
+                "description": "The NATO code the rank compares to, for example \"OF-5\" for a colonel or \"OR-6\" for a sergeant. Left out for a rank with no equivalent.",
+                "type": "string",
+                "maxLength": 8
+              },
+              "grade": {
+                "description": "The layer of the ladder the rank belongs to: \"officer\", \"nco\" (a non-commissioned officer) or \"enlisted\".",
+                "type": "string",
+                "maxLength": 40
+              },
+              "abbr": {
+                "description": "The rank's abbreviation, for example \"Col\".",
+                "type": "string",
+                "maxLength": 12
               }
             }
           }

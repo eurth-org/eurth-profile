@@ -135,6 +135,10 @@ export const invalidProfiles = [
   ['passport colour by name', withMeta({ passport: { colour: 'burgundy' } })],
   ['rank without a name', withMeta({ rank: { ranks: [{ branch: 'Army' }] } })],
   ['too many branches', withMeta({ rank: { branches: Array(21).fill('Army') } })],
+  ['a rank code as a number', withMeta({ rank: { ranks: [{ name: 'Colonel', code: 5 }] } })],
+  ['a rank code that is too long', withMeta({ rank: { ranks: [{ name: 'Colonel', code: 'OF-5 or so' }] } })],
+  ['a rank grade as a list', withMeta({ rank: { ranks: [{ name: 'Colonel', grade: ['officer'] }] } })],
+  ['a rank abbreviation that is too long', withMeta({ rank: { ranks: [{ name: 'Colonel', abbr: 'Col. of the Line' }] } })],
 
   // cities, anthem, wiki
   ['urbanisation over 100', withMeta({ cities: { urbanisation: 140 } })],
@@ -174,6 +178,8 @@ export const unusualButValid = [
   ['an svg of exactly 512 KB', withMeta({ flag: { svg: `<svg>${'x'.repeat(524288 - 11)}</svg>` } })],
   ['zero people', withMeta({ stats: { population: 0, areaKm2: 0.5, gdpGrowth: -3.2 } })],
   ['a year before year 1', withMeta({ timeline: { startYear: -753, events: [{ year: -753, title: 'The city is founded' }] } })],
+  ['a rank with its code, grade and abbreviation', withMeta({ rank: { branches: ['Army'], ranks: [{ name: 'Colonel', branch: 'Army', code: 'OF-5', grade: 'officer', abbr: 'Col' }, { name: 'Sergeant', branch: 'Army', code: 'OR-6', grade: 'nco', abbr: 'Sgt' }] } })],
+  ['a rank with no code and a grade of its own', withMeta({ rank: { ranks: [{ name: 'Elder of the Watch', grade: 'elder' }] } })],
   ['empty lists', withMeta({ names: { places: [], people: [], surnames: [] }, cities: { list: [] } })],
   ['a whole number written with a decimal point', JSON.parse(`{"meta":{"schema":1.0,"nation":"Calderwyn","updated":"${meta.updated}"},"seats":{"total":151.0}}`)]
 ];

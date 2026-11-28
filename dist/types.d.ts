@@ -446,6 +446,18 @@ export interface Rank {
      * The branch the rank belongs to, as named in "branches".
      */
     branch?: string;
+    /**
+     * The NATO code the rank compares to, for example "OF-5" for a colonel or "OR-6" for a sergeant. Left out for a rank with no equivalent.
+     */
+    code?: string;
+    /**
+     * The layer of the ladder the rank belongs to: "officer", "nco" (a non-commissioned officer) or "enlisted".
+     */
+    grade?: string;
+    /**
+     * The rank's abbreviation, for example "Col".
+     */
+    abbr?: string;
     [k: string]: unknown;
   }[];
   [k: string]: unknown;
