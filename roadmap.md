@@ -13,6 +13,10 @@ Three parts: what comes next, what each release added (newest first), and what's
 - **A "what changed" helper** for tools that want to tell the person which sections a loaded file brought in.
 - **A type check of `ProfileButtons.svelte` in CI** (`svelte-check`); for now a test mounts it.
 
+## Not yet released: 1.1.0
+
+- **Each rank in `rank` gains `code`, `grade` and `abbr`:** the NATO code it compares to ("OF-5"), the layer of the ladder it belongs to ("officer", "nco" or "enlisted") and its abbreviation ("Col"), so Wiki and Card can lay a ladder out as a rank table without opening Rank's link. All optional; nothing existing changes.
+
 ## 15 November 2026: 1.0.1
 
 - **A plainer message for the wrong file:** a JSON file with no `meta` section is answered with "This file isn't a nation profile…" and what to pick, where it used to say "meta is missing."

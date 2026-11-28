@@ -60,7 +60,7 @@ On top of those, each section has a few typed fields that other tools are likely
 | `timeline` | Time | `title`, `startYear`, `endYear`, `events` (`year`, `title`) |
 | `bank` | Bank | `currency`, `code`, `issuer`, `denominations` |
 | `passport` | Passport | `colour` |
-| `rank` | Rank | `branches`, `ranks` (`name`, `branch`) |
+| `rank` | Rank | `branches`, `ranks` (`name`, `branch`, `code`, `grade`, `abbr`) |
 | `cities` | Cities | `urbanisation`, `list` (`name`, `population`, `capital`) |
 | `anthem` | Anthem | `title`, `lyrics` |
 | `wiki` | Wiki | `drivesOn` |
