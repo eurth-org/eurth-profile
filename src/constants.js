@@ -26,7 +26,8 @@ export const SECTIONS = Object.freeze(
     'rank',
     'cities',
     'anthem',
-    'wiki'
+    'wiki',
+    'seal'
   ])
 );
 
@@ -58,7 +59,8 @@ export const SECTION_OWNERS = Object.freeze({
   rank: Object.freeze(['rank']),
   cities: Object.freeze(['cities']),
   anthem: Object.freeze(['anthem']),
-  wiki: Object.freeze(['wiki'])
+  wiki: Object.freeze(['wiki']),
+  seal: Object.freeze(['seal'])
 });
 
 /** The largest profile file a tool will read: 2 MB. */

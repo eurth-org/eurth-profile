@@ -64,6 +64,7 @@ On top of those, each section has a few typed fields that other tools are likely
 | `cities` | Cities | `urbanisation`, `list` (`name`, `population`, `capital`) |
 | `anthem` | Anthem | `title`, `lyrics` |
 | `wiki` | Wiki | `drivesOn` |
+| `seal` | Seal | `svg`, `kind`, `shape`, `rims`, `legend`, `device` (`type`, `letters`, `charge`), `wax`, `seed` |
 
 The full description of every field, with its limits, is in [the schema](schema/eurth-profile.schema.json) (JSON Schema, draft 2020-12).
 
@@ -169,7 +170,7 @@ Everything is exported from `@eurth/profile`. No function changes what it is giv
 | Name | |
 | --- | --- |
 | `SCHEMA_VERSION` | `1` |
-| `SECTIONS` | The sixteen section names, in the order they are written. `meta` is not in the list: it is always first. |
+| `SECTIONS` | The seventeen section names, in the order they are written. `meta` is not in the list: it is always first. |
 | `SECTION_OWNERS` | For each section, the tools that may write it. |
 | `MAX_FILE_BYTES` | 2 MB |
 | `MAX_SVG_LENGTH` | 524,288 characters |

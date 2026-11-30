@@ -15,6 +15,7 @@ Three parts: what comes next, what each release added (newest first), and what's
 
 ## Not yet released: 1.1.0
 
+- **A new section, `seal`, owned by Seal** (seal.eurth.org): the seal as an SVG, its kind, shape, rims, legend, device, wax and seed, so Wiki and Card can show a nation's seal and say what it is. Eight fields of its own, two more than the usual six, as agreed with Stijn on 29 November 2026. Every field is optional, and the kinds, shapes, rims and colours are plain text rather than fixed lists, so Seal can add one within 1.x. The examples stay as they were: Calderwyn has every section 1.0.0 knew.
 - **Each rank in `rank` gains `code`, `grade` and `abbr`:** the NATO code it compares to ("OF-5"), the layer of the ladder it belongs to ("officer", "nco" or "enlisted") and its abbreviation ("Col"), so Wiki and Card can lay a ladder out as a rank table without opening Rank's link. All optional; nothing existing changes.
 
 ## 15 November 2026: 1.0.1

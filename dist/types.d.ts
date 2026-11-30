@@ -39,6 +39,7 @@ export interface EurthProfile {
   cities?: Cities;
   anthem?: Anthem;
   wiki?: Wiki;
+  seal?: Seal;
   [k: string]: unknown;
 }
 /**
@@ -523,5 +524,62 @@ export interface Wiki {
    * The side of the road people drive on.
    */
   drivesOn?: 'left' | 'right';
+  [k: string]: unknown;
+}
+/**
+ * The nation's seal. Owned by Seal.
+ */
+export interface Seal {
+  link?: Link;
+  summary?: Summary;
+  updated?: Updated;
+  /**
+   * The seal as an SVG image on a clear ground, at most 512 KB. Only ever show it through an <img> element; never insert it into a page as markup.
+   */
+  svg?: string;
+  /**
+   * What kind of seal it is: "wax" (pressed onto the page), "pendant" (hanging from a ribbon, cords or a tag), "stamp" (in ink) or "name" (a square East Asian name seal in red paste).
+   */
+  kind?: string;
+  /**
+   * The shape of the matrix: "round", "oval", "vesica" (a pointed oval), "shield" or "square".
+   */
+  shape?: string;
+  /**
+   * The rims round the matrix, outermost first: "line", "beaded", "rope" or "dotted". An empty list for none.
+   *
+   * @maxItems 2
+   */
+  rims?: string[];
+  /**
+   * The words round the rim, as written, for example "Seal of the Republic of Calderwyn". For a name seal, its characters.
+   */
+  legend?: string;
+  /**
+   * What is pressed in the middle.
+   */
+  device?: {
+    /**
+     * "yurt" (the Eurth yurt), "monogram", "charge" (a figure such as a crown or a lion), "arms" or "flag" (the nation's own, from this profile) or "none".
+     */
+    type?: string;
+    /**
+     * A monogram's letters, one to three.
+     */
+    letters?: string;
+    /**
+     * The figure's name in Seal's library, for example "lion" or "crown".
+     */
+    charge?: string;
+    [k: string]: unknown;
+  };
+  /**
+   * The colour by name: a wax ("red", "green", "black", "blue", "beeswax", "gold" or "white") for a wax or pendant seal, an ink for a stamp, or "paste" for a name seal.
+   */
+  wax?: string;
+  /**
+   * The number Seal makes the wax's uneven edge and a stamp's wear from. The same seed always makes the same seal.
+   */
+  seed?: number;
   [k: string]: unknown;
 }
