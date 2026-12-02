@@ -13,6 +13,10 @@ Three parts: what comes next, what each release added (newest first), and what's
 - **A "what changed" helper** for tools that want to tell the person which sections a loaded file brought in.
 - **A type check of `ProfileButtons.svelte` in CI** (`svelte-check`); for now a test mounts it.
 
+## 2 December 2026: 1.1.1
+
+- **The `Seal` type can be imported from the package,** like every other section's (`import type { Seal } from '@eurth/profile'`); 1.1.0 had it only in `dist/types.d.ts`. A test now checks that every section's type is exported by name.
+
 ## 1 December 2026: 1.1.0
 
 - **A new section, `seal`, owned by Seal** (seal.eurth.org): the seal as an SVG, its kind, shape, rims, legend, device, wax and seed, so Wiki and Card can show a nation's seal and say what it is. Eight fields of its own, two more than the usual six, as agreed with Stijn on 29 November 2026. Every field is optional, and the kinds, shapes, rims and colours are plain text rather than fixed lists, so Seal can add one within 1.x. The examples stay as they were: Calderwyn has every section 1.0.0 knew.
