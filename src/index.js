@@ -47,6 +47,7 @@ export { downloadProfile, pickProfile, profileDrop, readProfileFile } from './do
  * @typedef {import('../dist/types.js').Cities} Cities
  * @typedef {import('../dist/types.js').Anthem} Anthem
  * @typedef {import('../dist/types.js').Wiki} Wiki
+ * @typedef {import('../dist/types.js').Seal} Seal
  * @typedef {import('./validate.js').ProfileError} ProfileError
  * @typedef {import('./validate.js').ProfileResult} ProfileResult
  * @typedef {import('./profile.js').SectionName} SectionName

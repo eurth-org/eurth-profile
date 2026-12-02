@@ -18,6 +18,7 @@ export type Rank = import("./types.js").Rank;
 export type Cities = import("./types.js").Cities;
 export type Anthem = import("./types.js").Anthem;
 export type Wiki = import("./types.js").Wiki;
+export type Seal = import("./types.js").Seal;
 export type ProfileError = import("./validate.js").ProfileError;
 export type ProfileResult = import("./validate.js").ProfileResult;
 export type SectionName = import("./profile.js").SectionName;
