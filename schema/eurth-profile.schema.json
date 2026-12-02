@@ -23,7 +23,8 @@
     "rank": { "$ref": "#/$defs/rank" },
     "cities": { "$ref": "#/$defs/cities" },
     "anthem": { "$ref": "#/$defs/anthem" },
-    "wiki": { "$ref": "#/$defs/wiki" }
+    "wiki": { "$ref": "#/$defs/wiki" },
+    "seal": { "$ref": "#/$defs/seal" }
   },
   "$defs": {
     "link": {
@@ -636,6 +637,78 @@
         "drivesOn": {
           "description": "The side of the road people drive on.",
           "enum": ["left", "right"]
+        }
+      }
+    },
+    "seal": {
+      "description": "The nation's seal. Owned by Seal.",
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "link": { "$ref": "#/$defs/link" },
+        "summary": { "$ref": "#/$defs/summary" },
+        "updated": { "$ref": "#/$defs/updated" },
+        "svg": {
+          "$ref": "#/$defs/svg",
+          "description": "The seal as an SVG image on a clear ground, at most 512 KB. Only ever show it through an <img> element; never insert it into a page as markup."
+        },
+        "kind": {
+          "description": "What kind of seal it is: \"wax\" (pressed onto the page), \"pendant\" (hanging from a ribbon, cords or a tag), \"stamp\" (in ink) or \"name\" (a square East Asian name seal in red paste).",
+          "type": "string",
+          "maxLength": 20
+        },
+        "shape": {
+          "description": "The shape of the matrix: \"round\", \"oval\", \"vesica\" (a pointed oval), \"shield\" or \"square\".",
+          "type": "string",
+          "maxLength": 20
+        },
+        "rims": {
+          "description": "The rims round the matrix, outermost first: \"line\", \"beaded\", \"rope\" or \"dotted\". An empty list for none.",
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          }
+        },
+        "legend": {
+          "description": "The words round the rim, as written, for example \"Seal of the Republic of Calderwyn\". For a name seal, its characters.",
+          "type": "string",
+          "maxLength": 200
+        },
+        "device": {
+          "description": "What is pressed in the middle.",
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "type": {
+              "description": "\"yurt\" (the Eurth yurt), \"monogram\", \"charge\" (a figure such as a crown or a lion), \"arms\" or \"flag\" (the nation's own, from this profile) or \"none\".",
+              "type": "string",
+              "maxLength": 20
+            },
+            "letters": {
+              "description": "A monogram's letters, one to three.",
+              "type": "string",
+              "maxLength": 12
+            },
+            "charge": {
+              "description": "The figure's name in Seal's library, for example \"lion\" or \"crown\".",
+              "type": "string",
+              "maxLength": 40
+            }
+          }
+        },
+        "wax": {
+          "description": "The colour by name: a wax (\"red\", \"green\", \"black\", \"blue\", \"beeswax\", \"gold\" or \"white\") for a wax or pendant seal, an ink for a stamp, or \"paste\" for a name seal.",
+          "type": "string",
+          "maxLength": 20
+        },
+        "seed": {
+          "description": "The number Seal makes the wax's uneven edge and a stamp's wear from. The same seed always makes the same seal.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
         }
       }
     }

@@ -81,6 +81,10 @@ describe('the schema', () => {
   });
 
   it('gives every section the three shared fields and at most six of its own', () => {
+    // seal carries eight, as agreed with Stijn on 29 November 2026: a seal is read by other
+    // tools for its picture and its words, and its kind, shape, rims and seed are what tell one
+    // seal from the next.
+    const most = /** @type {Record<string, number>} */ ({ seal: 8 });
     for (const name of SECTIONS) {
       const properties = resolved(schema.properties[name]).properties;
       expect(properties.link, name).toEqual({ $ref: '#/$defs/link' });
@@ -88,7 +92,7 @@ describe('the schema', () => {
       expect(properties.updated, name).toEqual({ $ref: '#/$defs/updated' });
       const own = Object.keys(properties).filter((key) => !['link', 'summary', 'updated'].includes(key));
       expect(own.length, name).toBeGreaterThan(0);
-      expect(own.length, name).toBeLessThanOrEqual(6);
+      expect(own.length, name).toBeLessThanOrEqual(most[name] ?? 6);
     }
   });
 

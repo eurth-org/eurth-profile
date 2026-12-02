@@ -5,7 +5,7 @@ export const SCHEMA_VERSION: 1;
  * not in this list: it is always there, always first, and belongs to every
  * tool.
  */
-export const SECTIONS: readonly ["identity", "flag", "arms", "government", "seats", "names", "stats", "dynasty", "calendar", "timeline", "bank", "passport", "rank", "cities", "anthem", "wiki"];
+export const SECTIONS: readonly ["identity", "flag", "arms", "government", "seats", "names", "stats", "dynasty", "calendar", "timeline", "bank", "passport", "rank", "cities", "anthem", "wiki", "seal"];
 /**
  * Which tools may write each section. Tools are named by their subdomain of
  * eurth.org: Flagwright is `flag`, Governmint is `gov`, Calendar is `cal`,

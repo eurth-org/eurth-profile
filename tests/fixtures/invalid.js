@@ -150,7 +150,19 @@ export const invalidProfiles = [
   ['lyrics too long', withMeta({ anthem: { lyrics: 'la '.repeat(1400) } })],
   ['anthem title is a number', withMeta({ anthem: { title: 9 } })],
   ['drives on the middle', withMeta({ wiki: { drivesOn: 'middle' } })],
-  ['drives on Left with a capital', withMeta({ wiki: { drivesOn: 'Left' } })]
+  ['drives on Left with a capital', withMeta({ wiki: { drivesOn: 'Left' } })],
+
+  // seal
+  ['a seal kind as a number', withMeta({ seal: { kind: 1 } })],
+  ['three rims', withMeta({ seal: { rims: ['line', 'beaded', 'rope'] } })],
+  ['an empty rim', withMeta({ seal: { rims: [''] } })],
+  ['a legend that is too long', withMeta({ seal: { legend: 'SEAL '.repeat(41) } })],
+  ['a device that is text', withMeta({ seal: { device: 'lion' } })],
+  ['monogram letters that are too long', withMeta({ seal: { device: { type: 'monogram', letters: 'ABCDEFGHIJKLM' } } })],
+  ['a seed of 0', withMeta({ seal: { seed: 0 } })],
+  ['a seed with a fraction', withMeta({ seal: { seed: 20.04 } })],
+  ['a seed past 32 bits', withMeta({ seal: { seed: 4294967296 } })],
+  ['a seed as text', withMeta({ seal: { seed: '2004' } })]
 ];
 
 /**
@@ -162,6 +174,7 @@ export const unusualButValid = [
   ['an empty nation name', { meta: { ...meta, nation: '' } }],
   ['meta and one empty section', withMeta({ anthem: {} })],
   ['a section with only its three shared fields', withMeta({ rank: { link: 'https://rank.eurth.org/', summary: '', updated: meta.updated } })],
+  ['a seal kind or colour a later Seal may add', withMeta({ seal: { kind: 'bulla', wax: 'lead', rims: [], device: { type: 'none' }, seed: 4294967295 } })],
   ['a key this version does not know', withMeta({ weather: { climate: 'Oceanic', rainyDays: 212 } })],
   ['an unknown key that is not an object', withMeta({ note: 'Made at the autumn workshop', lucky: 7, done: true, nothing: null })],
   ['unknown keys inside meta and inside sections', { meta: { ...meta, madeWith: 'flag 1.4' }, flag: { ratio: '2:3', waving: { speed: 2 } } }],

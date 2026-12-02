@@ -26,7 +26,9 @@ describe('the examples', () => {
     );
     expect(sections['hesperwick.eurth.json']).toEqual(['flag']);
     expect(sections['vantmoor.eurth.json']).toEqual(['identity', 'flag', 'government', 'stats', 'cities']);
-    expect(sections['calderwyn.eurth.json']).toEqual([...SECTIONS]);
+    // Calderwyn has every section 1.0.0 knew. The examples are frozen, so a section added
+    // later (seal, in 1.1.0) is not in it.
+    expect(sections['calderwyn.eurth.json']).toEqual(SECTIONS.slice(0, SECTIONS.indexOf('wiki') + 1));
   });
 
   it.each(examples)('$name is a valid profile', ({ profile, text }) => {

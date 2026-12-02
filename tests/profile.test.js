@@ -56,7 +56,8 @@ describe('constants', () => {
       'rank',
       'cities',
       'anthem',
-      'wiki'
+      'wiki',
+      'seal'
     ]);
     expect(Object.isFrozen(SECTIONS)).toBe(true);
   });
